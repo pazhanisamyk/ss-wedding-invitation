@@ -19,7 +19,7 @@ import "@fontsource/montserrat/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Earnest Paul & Mishma | Wedding Invitation",
+  title: "Sabarinathan & Sarmila | Wedding Invitation",
   description:
     "United in love, surrounded by grace, we invite you to witness the beginning of our forever.",
 };
