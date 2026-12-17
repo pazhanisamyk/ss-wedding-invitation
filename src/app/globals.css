@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  /* Self-hosted Font Families */
+  --font-playfair: "Playfair Display";
+  --font-cormorant: "Cormorant Garamond";
+  --font-great-vibes: "Great Vibes";
+  --font-montserrat: "Montserrat";
+
+  /* Envelope & Light Surfaces */
+  --color-cream-bg: #f5eee2;
+  --color-cream-deep: #ebe0ce;
+  --color-envelope-paper: #f7f1e7;
+  --color-envelope-flap: #efe6d7;
+  --color-envelope-shadow: #e3d6c1;
+  --color-alabaster: #f7f4ed;
+  --color-moments-bg: #f4f1ea;
+  --color-placeholder-light: #e7e1d6;
+
+  /* Dark Surfaces */
+  --color-obsidian: #111111;
+  --color-charcoal-card: #221f1c;
+  --color-charcoal-deep: #181715;
+  --color-placeholder-dark: #1d1b19;
+
+  /* Accents */
+  --color-gold: #e7ae23;
+  --color-gold-bright: #f4b829;
+  --color-gold-glow: #e8b647;
+  --color-gold-antique: #9e8252;
+  --color-gold-border: rgba(201, 179, 130, 0.55);
+
+  /* Text */
+  --color-ink-dark: #1a1816;
+  --color-ink-muted: #6c665e;
+  --color-ink-taupe: #4a3f34;
+  --color-ink-light: #ffffff;
+  --color-ink-soft: #d6d0c7;
+  --color-ink-subtle: #9c968d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-ink-light);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+.font-ui {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+
+/* Premium metallic gold wax seal */
+.wax-seal-metallic {
+  background:
+    radial-gradient(circle at 32% 25%,
+      #FFF0B8 0%,
+      #E6C77D 20%,
+      #C49A4F 48%,
+      #A87932 75%,
+      #D5B36C 100%);
+
+  box-shadow:
+    inset 0 3px 5px rgba(255, 245, 200, 0.65),
+    inset 0 -5px 8px rgba(86, 54, 12, 0.3),
+    0 8px 20px rgba(92, 65, 24, 0.25);
+}
+
+
+/* Subtle paper grain overlay for envelope */
+.paper-grain {
+  background-image: radial-gradient(rgba(130, 108, 76, 0.045) 1px,
+      transparent 0),
+    radial-gradient(rgba(130, 108, 76, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
