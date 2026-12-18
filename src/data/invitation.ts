@@ -108,7 +108,7 @@ export const INVITATION_CONFIG = {
       {
         id: "moment-1",
         placeholderComment: "Couple first photograph",
-        image: "/images/moments/moment-1.jpeg",
+        image: "/images/moments/moment-4.jpeg",
         aspectClass: "aspect-[3/4]",
       },
       {
@@ -120,7 +120,7 @@ export const INVITATION_CONFIG = {
       {
         id: "moment-3",
         placeholderComment: "Wedding celebration",
-        image: "/images/moments/moment-3.jpeg",
+        image: "/images/moments/moment-7.jpeg",
         aspectClass: "aspect-[3/4]",
       },
     ] satisfies GalleryMoment[],
@@ -133,10 +133,8 @@ export const INVITATION_CONFIG = {
     credit: "Made with love by ",
   },
 
-  audio: {
-    // AUDIO PLACEHOLDER:
-    // Add wedding music at /public/audio/wedding-theme.mp3
-    src: "",
-    label: "Toggle wedding background music",
-  },
+audio: {
+  src: "/audio/wedding-theme.mp3",
+  label: "Toggle wedding background music",
+},
 };

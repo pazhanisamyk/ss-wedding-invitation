@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -6,59 +7,63 @@ import { motion } from "framer-motion";
 import { INVITATION_CONFIG } from "@/data/invitation";
 
 interface AudioToggleProps {
-  /** Automatically attempt playback once the envelope is opened */
   autoStart?: boolean;
 }
 
-/**
- * Floating circular play/pause button pinned to the bottom-right corner
- * matching the reference video (00:06–00:22).
- */
 export function AudioToggle({ autoStart = false }: AudioToggleProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  useEffect(() => {
-    if (!autoStart) return;
-    const audioEl = audioRef.current;
-    if (audioEl && INVITATION_CONFIG.audio.src) {
-      audioEl
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    } else {
-      setIsPlaying(true);
-    }
-  }, [autoStart]);
+  const audioSrc = INVITATION_CONFIG.audio.src;
 
-  const toggleAudio = () => {
-    const audioEl = audioRef.current;
-    if (audioEl && INVITATION_CONFIG.audio.src) {
-      if (isPlaying) {
-        audioEl.pause();
-        setIsPlaying(false);
-      } else {
-        audioEl
-          .play()
-          .then(() => setIsPlaying(true))
-          .catch(() => setIsPlaying(false));
-      }
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio || !audioSrc || !autoStart) return;
+
+    audio.play().catch((error) => {
+      console.warn("Wedding music autoplay was blocked:", error);
+      setIsPlaying(false);
+    });
+  }, [autoStart, audioSrc]);
+
+  const toggleAudio = async () => {
+    const audio = audioRef.current;
+
+    if (!audio || !audioSrc) {
+      console.warn("Wedding audio file is not configured.");
       return;
     }
 
-    setIsPlaying((prev) => !prev);
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    try {
+      await audio.play();
+    } catch (error) {
+      console.error("Unable to play wedding music:", error);
+      setIsPlaying(false);
+    }
   };
+
+  if (!audioSrc) return null;
 
   return (
     <>
-      {INVITATION_CONFIG.audio.src ? (
-        <audio
-          ref={audioRef}
-          src={INVITATION_CONFIG.audio.src}
-          loop
-          preload="none"
-        />
-      ) : null}
+      <audio
+        ref={audioRef}
+        src={audioSrc}
+        loop
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => {
+          setIsPlaying(false);
+          console.error("Failed to load wedding music:", audioSrc);
+        }}
+      />
 
       <motion.button
         type="button"
@@ -70,7 +75,7 @@ export function AudioToggle({ autoStart = false }: AudioToggleProps) {
         transition={{ delay: 0.4, duration: 0.35 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        className="fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-[#F7F4ED] text-[#1A1816] shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition-colors hover:bg-white focus:ring-2 focus:ring-[#E7AE23] focus:outline-none"
+        className="fixed right-5 bottom-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A46D] bg-[#F7F4ED] text-[#1A1816] shadow-[0_6px_20px_rgba(0,0,0,0.35)] hover:bg-white focus:ring-2 focus:ring-[#E7AE23] focus:outline-none"
       >
         {isPlaying ? (
           <Pause className="h-4 w-4 fill-current" strokeWidth={2.2} />

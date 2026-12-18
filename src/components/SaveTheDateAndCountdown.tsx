@@ -254,7 +254,7 @@ export function SaveTheDateAndCountdown() {
     >
       <ImagePlaceholder
         label="Couple hands & wedding ring background (monochrome)"
-        src="/images/moments/moment-1.jpeg"
+        src="/images/moments/moment-2.jpeg"
         variant="dark"
         showLabel
         priority
@@ -318,26 +318,83 @@ export function SaveTheDateAndCountdown() {
                 triggerReveal();
               }
             }}
-            className={`relative flex h-[182px] w-full flex-col items-center justify-center overflow-hidden rounded-[18px] bg-[#181715] px-6 py-5 transition-all duration-700 focus:ring-2 focus:ring-[#E8B647] focus:outline-none sm:h-[192px] ${isRevealed
-              ? "border-[1.5px] border-[#E8B647] shadow-[0_0_26px_rgba(232,182,71,0.34)]"
-              : "border border-[#E8B647]/45 shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
-              }`}
+            className={`relative flex h-[310px] w-full flex-col items-center justify-center overflow-hidden rounded-[18px] px-6 py-5 transition-all duration-700 focus:ring-2 focus:ring-[#E8B647] focus:outline-none ${
+  isRevealed
+    ? "border-[1.5px] border-[#E8B647]/70 bg-[#181715]/60 shadow-[0_0_26px_rgba(232,182,71,0.25)] backdrop-blur-[2px]"
+    : "border border-[#E8B647]/45 bg-[#181715] shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+}`}
           >
             {/* Revealed Date Content */}
-            <div className="flex flex-col items-center justify-center text-center select-none">
-              <span className="font-ui text-[10px] font-medium tracking-[0.28em] text-[#D8D3CA] uppercase">
-                {INVITATION_CONFIG.saveTheDate.weekday}
-              </span>
-              <span className="font-display mt-1 text-[52px] leading-none font-bold text-white sm:text-[56px]">
-                {INVITATION_CONFIG.saveTheDate.day}
-              </span>
-              <span className="font-editorial mt-2 text-[14px] font-medium tracking-[0.22em] text-white uppercase sm:text-[15px]">
-                {INVITATION_CONFIG.saveTheDate.month}
-              </span>
-              <span className="font-editorial mt-0.5 text-[14px] tracking-[0.14em] text-[#DED8CE]">
-                {INVITATION_CONFIG.saveTheDate.year}
-              </span>
-            </div>
+            
+{/* Revealed Reception & Wedding Dates */}
+<div className="flex w-full flex-col items-center justify-center text-center select-none">
+
+  {/* Reception Details */}
+{INVITATION_CONFIG.eventsSection.events
+  .filter((event) => event.id === "reception")
+  .map((event) => (
+    <div
+      key={event.id}
+      className="flex flex-col items-center"
+    >
+      <span className="font-ui text-[9px] font-semibold tracking-[0.25em] text-[#E8C77E] uppercase">
+        {event.type}
+      </span>
+
+      <span className="font-display mt-1 text-[32px] leading-none font-bold text-white">
+        {event.day}
+      </span>
+
+      <span className="font-editorial mt-1 text-[12px] tracking-[0.18em] text-white uppercase">
+        {event.month} {event.year}
+      </span>
+
+      <span className="font-editorial mt-1 text-[11px] text-[#DED8CE]">
+        {event.weekday} · {event.time}
+      </span>
+
+      <p className="font-ui mt-3 text-[10px] tracking-[0.16em] text-[#E8C77E] uppercase">
+        {event.venueLine1} · {event.address}
+      </p>
+    </div>
+  ))}
+
+  {/* Elegant Divider */}
+  <div className="my-3 h-px w-16 bg-[#E8B647]/60" />
+
+  {/* Wedding Details */}
+{INVITATION_CONFIG.eventsSection.events
+  .filter((event) => event.id === "marriage")
+  .map((event) => (
+    <div
+      key={event.id}
+      className="flex flex-col items-center"
+    >
+      <span className="font-ui text-[9px] font-semibold tracking-[0.25em] text-[#E8C77E] uppercase">
+        {event.type}
+      </span>
+
+      <span className="font-display mt-1 text-[32px] leading-none font-bold text-white">
+        {event.day}
+      </span>
+
+      <span className="font-editorial mt-1 text-[12px] tracking-[0.18em] text-white uppercase">
+        {event.month} {event.year}
+      </span>
+
+      <span className="font-editorial mt-1 text-[11px] text-[#DED8CE]">
+        {event.weekday} · {event.time}
+      </span>
+
+      {/* Venue */}
+      <p className="font-ui mt-3 text-[10px] tracking-[0.16em] text-[#E8C77E] uppercase">
+        {event.venueLine1} · {event.address}
+      </p>
+    </div>
+  ))}
+
+</div>
+
 
             {/* Interactive Scratch Foil Canvas */}
             <AnimatePresence>
@@ -429,19 +486,20 @@ export function SaveTheDateAndCountdown() {
           transition={{ duration: 0.65, delay: 0.18 }}
           className="mt-7 grid w-full max-w-[360px] grid-cols-4 gap-2.5 sm:max-w-[390px] sm:gap-3"
         >
-          {countdownItems.map((item) => (
-            <div
-              key={item.label}
-              className="flex flex-col items-center justify-center rounded-[12px] border border-white/25 bg-[#22201E]/75 px-1.5 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md sm:py-4"
-            >
-              <span className="font-display text-[26px] leading-none font-semibold text-white tabular-nums sm:text-[30px]">
-                {item.value}
-              </span>
-              <span className="font-ui mt-2 text-[8.5px] font-medium tracking-[0.16em] text-[#C8C2B8] uppercase sm:text-[9px]">
-                {item.label}
-              </span>
-            </div>
-          ))}
+        {countdownItems.map((item) => (
+  <div
+    key={item.label}
+    className="flex flex-col items-center justify-center rounded-[12px] border border-[#E8C77E]/30 bg-[#181715]/45 px-1.5 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] backdrop-blur-[5px] transition-all duration-300 hover:border-[#E8C77E]/60 hover:bg-[#181715]/60 sm:py-4"
+  >
+    <span className="font-display text-[26px] leading-none font-semibold text-white tabular-nums drop-shadow-[0_2px_5px_rgba(0,0,0,0.35)] sm:text-[30px]">
+      {item.value}
+    </span>
+
+    <span className="font-ui mt-2 text-[8.5px] font-medium tracking-[0.16em] text-[#E8C77E] uppercase sm:text-[9px]">
+      {item.label}
+    </span>
+  </div>
+))}
         </motion.div>
       </div>
     </section>

@@ -10,6 +10,19 @@ interface EnvelopeIntroProps {
   onOpenComplete: () => void;
 }
 
+const openingPetals = [
+  { drift: -145, rise: -100, delay: 0.05, duration: 2.5, rotate: 260, size: 13 },
+  { drift: -105, rise: -155, delay: 0.15, duration: 2.4, rotate: 190, size: 11 },
+  { drift: -65, rise: -115, delay: 0.3, duration: 2.6, rotate: 320, size: 14 },
+  { drift: -25, rise: -175, delay: 0.1, duration: 2.5, rotate: 230, size: 10 },
+  { drift: 35, rise: -145, delay: 0.25, duration: 2.6, rotate: 300, size: 13 },
+  { drift: 75, rise: -110, delay: 0.4, duration: 2.5, rotate: 180, size: 11 },
+  { drift: 115, rise: -160, delay: 0.2, duration: 2.4, rotate: 280, size: 14 },
+  { drift: 150, rise: -90, delay: 0.35, duration: 2.6, rotate: 220, size: 12 },
+  { drift: -120, rise: -40, delay: 0.45, duration: 2.3, rotate: 340, size: 10 },
+  { drift: 125, rise: -45, delay: 0.5, duration: 2.4, rotate: 250, size: 12 },
+];
+
 export function EnvelopeIntro({ onOpenComplete }: EnvelopeIntroProps) {
   const [isOpening, setIsOpening] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -27,9 +40,9 @@ export function EnvelopeIntro({ onOpenComplete }: EnvelopeIntroProps) {
     setIsOpening(true);
 
     timerRef.current = setTimeout(
-      onOpenComplete,
-      prefersReducedMotion ? 500 : 1000
-    );
+  onOpenComplete,
+  prefersReducedMotion ? 500 : 2000
+);
   };
 
   return (
@@ -65,7 +78,7 @@ export function EnvelopeIntro({ onOpenComplete }: EnvelopeIntroProps) {
         {/* Dark overlay – controls background visibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#24211E]/80"
+          className="pointer-events-none absolute inset-0 bg-[#100F0D]/80"
         />
 
         {/* Paper grain */}
@@ -134,6 +147,171 @@ export function EnvelopeIntro({ onOpenComplete }: EnvelopeIntroProps) {
             ))}
           </div>
         )}
+
+
+{/* ==========================================
+    LUXURY PETAL & GOLD PARTICLE CELEBRATION
+========================================== */}
+
+{isOpening && !prefersReducedMotion && (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-[45] overflow-hidden"
+  >
+    {/* CHAMPAGNE ROSE PETALS */}
+    {openingPetals.map((petal, index) => (
+      <motion.div
+        key={`luxury-petal-${index}`}
+        initial={{
+          left: "50%",
+          top: "53%",
+          x: "-50%",
+          y: "-50%",
+          opacity: 0,
+          scale: 0.15,
+          rotate: 0,
+        }}
+        animate={{
+          left: `calc(50% + ${petal.drift}px)`,
+          top: `calc(53% + ${petal.rise}px)`,
+          opacity: [0, 1, 1, 0],
+          scale: [0.15, 1, 1.1, 0.65],
+          rotate: [0, petal.rotate * 0.45, petal.rotate],
+        }}
+        transition={{
+          duration: petal.duration,
+          delay: petal.delay,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="absolute"
+        style={{
+          width: petal.size,
+          height: petal.size * 1.65,
+          transformOrigin: "center",
+        }}
+      >
+        {/* Main curved petal */}
+        <div
+          className="relative h-full w-full overflow-hidden"
+          style={{
+            clipPath:
+              "polygon(50% 0%, 78% 10%, 100% 38%, 88% 70%, 50% 100%, 12% 70%, 0% 38%, 22% 10%)",
+            borderRadius: "50%",
+            background:
+              index % 3 === 0
+                ? "linear-gradient(145deg, #FFF9EB 0%, #F1DDB9 45%, #C6A36B 100%)"
+                : index % 3 === 1
+                  ? "linear-gradient(145deg, #F9EBD8 0%, #E8C77E 55%, #B89458 100%)"
+                  : "linear-gradient(145deg, #FFFDF5 0%, #EAD6B5 55%, #D1AE76 100%)",
+            boxShadow: "inset 0 0 5px rgba(255,255,255,0.65)",
+          }}
+        >
+          {/* Delicate central highlight */}
+          <span
+            className="absolute left-1/2 top-[12%] h-[65%] w-[1px] -translate-x-1/2 rotate-[8deg] rounded-full"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(255,255,255,0.05))",
+            }}
+          />
+
+          {/* Soft petal glow */}
+          <span className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-[#8F682E]/20" />
+        </div>
+      </motion.div>
+    ))}
+
+    {/* GOLDEN DUST PARTICLES */}
+    {Array.from({ length: 28 }).map((_, index) => {
+      const angle = (index * 137.5 * Math.PI) / 180;
+      const distance = 65 + (index % 7) * 27;
+      const duration = 1.7 + (index % 5) * 0.18;
+
+      return (
+        <motion.span
+          key={`gold-dust-${index}`}
+          initial={{
+            left: "50%",
+            top: "53%",
+            opacity: 0,
+            scale: 0,
+          }}
+          animate={{
+            left: `calc(50% + ${Math.cos(angle) * distance}px)`,
+            top: `calc(53% + ${Math.sin(angle) * distance - 35}px)`,
+            opacity: [0, 1, 0.75, 0],
+            scale: [0, 1.5, 1, 0.2],
+          }}
+          transition={{
+            duration,
+            delay: 0.15 + (index % 8) * 0.07,
+            ease: "easeOut",
+          }}
+          className="absolute h-[3px] w-[3px] rounded-full bg-[#F9D98F]"
+          style={{
+            boxShadow:
+              "0 0 5px 2px rgba(232,199,126,0.65), 0 0 12px rgba(232,199,126,0.35)",
+          }}
+        />
+      );
+    })}
+
+    {/* FOUR-POINT GOLD SPARKLES */}
+    {Array.from({ length: 9 }).map((_, index) => {
+      const angle = (index * 40 * Math.PI) / 180;
+      const distance = 75 + (index % 3) * 35;
+
+      return (
+        <motion.span
+          key={`gold-star-${index}`}
+          initial={{
+            left: "50%",
+            top: "53%",
+            opacity: 0,
+            scale: 0,
+            rotate: 0,
+          }}
+          animate={{
+            left: `calc(50% + ${Math.cos(angle) * distance}px)`,
+            top: `calc(53% + ${Math.sin(angle) * distance}px)`,
+            opacity: [0, 1, 0.8, 0],
+            scale: [0, 1.3, 0.8, 0],
+            rotate: [0, 45, 90],
+          }}
+          transition={{
+            duration: 1.9,
+            delay: 0.25 + index * 0.1,
+            ease: "easeOut",
+          }}
+          className="absolute h-[11px] w-[11px]"
+          style={{
+            clipPath:
+              "polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%)",
+            background:
+              "radial-gradient(circle, #FFF9DC 0%, #E8C77E 65%, #B89458 100%)",
+            filter: "drop-shadow(0 0 5px rgba(232,199,126,0.8))",
+          }}
+        />
+      );
+    })}
+
+    {/* CENTRAL GOLDEN GLOW */}
+    <motion.div
+      initial={{ opacity: 0, scale: 0.2 }}
+      animate={{
+        opacity: [0, 0.55, 0],
+        scale: [0.2, 1.5, 2.2],
+      }}
+      transition={{
+        duration: 1.4,
+        ease: "easeOut",
+      }}
+      className="absolute left-1/2 top-[53%] h-[130px] w-[130px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8C77E]/25 blur-[45px]"
+    />
+  </div>
+)}
+
+
 
         {/* Main content */}
         <div className="relative z-10 flex h-full w-full max-w-[620px] flex-col items-center justify-center px-5 py-8">
